@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شام كاش - استثمر أموالك بذكاء</title>
+    <style>
+        /* التنسيقات العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* الترويسة */
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 28px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+        
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://via.placeholder.com/1920x600');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background: #ffed4a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* قسم الميزات */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #1e3c72;
+        }
+        
+        /* قسم الاستثمار */
+        .investment {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .investment-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .plan-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 5px solid #1e3c72;
+            transition: transform 0.3s;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .plan-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1e3c72;
+        }
+        
+        .plan-card .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+        
+        .plan-card ul {
+            list-style: none;
+            margin-bottom: 25px;
+            text-align: right;
+        }
+        
+        .plan-card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .plan-card ul li:last-child {
+            border-bottom: none;
+        }
+        
+        /* قسم التسجيل */
+        .registration {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+        }
+        
+        .registration h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .registration p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .registration-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+        
+        /* التذييل */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #ffd700;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* التجاوبية */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- الترويسة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-coins"></i>
+                    <span>شام كاش</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#investment">خطط الاستثمار</a></li>
+                        <li><a href="#registration">التسجيل</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>استثمر أموالك بذكاء مع شام كاش</h1>
+            <p>احصل على عوائد يومية مضمونة من خلال استثمار أموالك مع محترفين في التداول وشراء وبيع السلع على منصات عالمية</p>
+            <a href="#registration" class="btn">ابدأ الاستثمار الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>لماذا تختار شام كاش؟</h2>
+                <p>نوفر لك أفضل طرق الاستثمار الآمنة والمربحة بأعلى العوائد اليومية</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>عوائد يومية مضمونة</h3>
+                    <p>احصل على أرباح يومية ثابتة تصل إلى 55% على استثمارك كل يومين</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>استثمار آمن</h3>
+                    <p>أموالك محمية وتدار من قبل محترفين في مجال التداول والاستثمار</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>تداول عالمي</h3>
+                    <p>نستثمر في الأسواق العالمية وشراء وبيع السلع على منصات مثل أمازون</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاستثمار -->
+    <section class="investment" id="investment">
+        <div class="container">
+            <div class="section-title">
+                <h2>خطط الاستثمار المربحة</h2>
+                <p>اختر الخطة المناسبة لرأس مالك واستفد من أعلى العوائد اليومية</p>
+            </div>
+            <div class="investment-plans">
+                <div class="plan-card">
+                    <h3>الخطة الأساسية</h3>
+                    <div class="price">10,000 ل.س</div>
+                    <ul>
+                        <li>عائد يومي: 5,500 ل.س</li>
+                        <li>مدة الاستثمار: يومين</li>
+                        <li>إجمالي العائد: 11,000 ل.س</li>
+                        <li>ربحية صافية: 1,000 ل.س</li>
+                    </ul>
+                    <a href="#registration" class="btn">استثمر الآن</a>
+                </div>
+                <div class="plan-card">
+                    <h3>الخطة المتوسطة</h3>
+                    <div class="price">50,000 ل.س</div>
+                    <ul>
+                        <li>عائد يومي: 27,500 ل.س</li>
+                        <li>مدة الاستثمار: يومين</li>
+                        <li>إجمالي العائد: 55,000 ل.س</li>
+                        <li>ربحية صافية: 5,000 ل.س</li>
+                    </ul>
+                    <a href="#registration" class="btn">استثمر الآن</a>
+                </div>
+                <div class="plan-card">
+                    <h3>الخطة المتقدمة</h3>
+                    <div class="price">100,000 ل.س</div>
+                    <ul>
+                        <li>عائد يومي: 55,000 ل.س</li>
+                        <li>مدة الاستثمار: يومين</li>
+                        <li>إجمالي العائد: 110,000 ل.س</li>
+                        <li>ربحية صافية: 10,000 ل.س</li>
+                    </ul>
+                    <a href="#registration" class="btn">استثمر الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التسجيل -->
+    <section class="registration" id="registration">
+        <div class="container">
+            <h2>سجل الآن وابدأ رحلتك الاستثمارية</h2>
+            <p>املأ النموذج أدناه وسنتصل بك لتأكيد عملية التسجيل والبدء في الاستثمار</p>
+            <div class="registration-form">
+                <form id="investmentForm">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">مبلغ الاستثمار (ل.س)</label>
+                        <input type="number" id="amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="shamcash">رقم محفظة شام كاش</label>
+                        <input type="text" id="shamcash" value="96d98a7e2faf6cb72e3095fd86fbd696" readonly>
+                    </div>
+                    <button type="submit" class="btn">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>شام كاش</h3>
+                    <p>منصة استثمارية رائدة تتيح لك استثمار أموالك بطرق آمنة ومربحة مع عوائد يومية مضمونة.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#investment">خطط الاستثمار</a></li>
+                        <li><a href="#registration">التسجيل</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +963 XXX XXX XXX</li>
+                        <li><i class="fas fa-envelope"></i> info@shamcash.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> دمشق، سوريا</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 شام كاش</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // معالجة نموذج التسجيل
+        document.getElementById('investmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const amount = document.getElementById('amount').value;
+            const shamcash = document.getElementById('shamcash').value;
+            
+            // هنا يمكن إضافة كود لإرسال البيانات إلى الخادم
+            alert(`شكراً ${name} على تسجيلك!\nسيتم التواصل معك على الرقم ${phone} لتأكيد استثمارك بقيمة ${amount} ل.س`);
+            
+            // إعادة تعيين النموذج
+            document.getElementById('investmentForm').reset();
+            document.getElementById('shamcash').value = '96d98a7e2faf6cb72e3095fd86fbd696';
+        });
+    </script>
+</body>
+</html>
